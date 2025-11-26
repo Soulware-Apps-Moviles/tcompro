@@ -11,6 +11,7 @@ public record ProfileResource(
         String lastName,
         String email,
         @Nullable String phone,
-        String role
+        String role,
+        @Nullable Long shopIdValue
 ) {
 }

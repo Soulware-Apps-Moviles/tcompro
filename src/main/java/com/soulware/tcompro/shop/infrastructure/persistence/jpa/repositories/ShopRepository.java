@@ -44,6 +44,4 @@ AND (
             @Param("lng") double longitude,
             @Param("maxDistanceKm") double maxDistanceKm
     );
-
-
 }

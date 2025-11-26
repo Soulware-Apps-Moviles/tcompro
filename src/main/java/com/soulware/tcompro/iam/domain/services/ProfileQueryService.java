@@ -1,12 +1,12 @@
 package com.soulware.tcompro.iam.domain.services;
 
-import com.soulware.tcompro.iam.domain.model.aggregates.Profile;
 import com.soulware.tcompro.iam.domain.model.queries.GetByAuthIdAndRoleQuery;
+import com.soulware.tcompro.iam.interfaces.rest.resources.ProfileResource;
 
 import java.util.Optional;
 
 public interface ProfileQueryService {
 
-    Optional<Profile> handle(GetByAuthIdAndRoleQuery query);
+    Optional<ProfileResource> handle(GetByAuthIdAndRoleQuery query);
 
 }

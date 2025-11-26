@@ -56,12 +56,10 @@ public class ProfileController {
     })
     public ResponseEntity<ProfileResource> getProfile(@PathVariable UUID authId, @RequestParam Roles role) {
         var query = new GetByAuthIdAndRoleQuery(authId, role);
-        var profile = profileQueryService.handle(query);
+        var profileResource = profileQueryService.handle(query);
 
-        return profile
-                .map(entity -> ResponseEntity.ok(
-                        ProfileResourceFromEntityAssembler.toResourceFromEntity(entity)
-                ))
+        return profileResource
+                .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
