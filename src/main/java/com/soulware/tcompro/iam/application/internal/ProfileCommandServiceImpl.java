@@ -72,7 +72,8 @@ public class ProfileCommandServiceImpl implements ProfileCommandService {
                         command.personName(),
                         command.email(),
                         command.phoneNumber(),
-                        new ShopId(99999L)
+                        null
+                        //Aca es null porque al crear la cuenta siempre es sin tienda asignada
                 );
                 shopkeeperRepository.save(shopkeeper);
                 yield Optional.of(shopkeeper);

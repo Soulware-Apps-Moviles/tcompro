@@ -26,7 +26,7 @@ public class Shopkeeper extends Profile {
     @Embedded
     @AttributeOverride(
             name = "value",
-            column = @Column(name = "shop_id", nullable = false)
+            column = @Column(name = "shop_id", nullable = true)//Cuando c crea cuenta no tiene tienda asignada
     )
     private ShopId  shopId;
 
@@ -45,9 +45,11 @@ public class Shopkeeper extends Profile {
 
     public void fire(){
         this.isHired = false;
+        this.shopId = null;//si c despide se le quita la tienda asignada
     }
 
-    public void hire(){
+    public void hire(ShopId newShopId){
         this.isHired = true;
+        this.shopId = newShopId;//asigna la tienda q lo contrata
     }
 }

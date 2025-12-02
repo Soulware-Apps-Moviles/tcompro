@@ -36,13 +36,17 @@ public class ShopkeeperCommandServiceImpl implements ShopkeeperCommandService {
         Shopkeeper shopkeeper = shopkeeperRepository.findByEmail(new EmailAddress(command.email()))
                 .orElseThrow(() -> new IllegalArgumentException("Shopkeeper with email " + command.email() + " not found"));
 
-        if (!shopkeeper.isHired() && shopkeeper.getShopId().getValue().equals(99999L))
-            shopkeeper.setShopId(shop.getId());
+       /* if (!shopkeeper.isHired() && shopkeeper.getShopId().getValue().equals(99999L))
+            shopkeeper.setShopId(shop.getId());*/
 
-        if (shopkeeper.isHired() && !shopkeeper.getShopId().getValue().equals(99999L))
-            throw new IllegalArgumentException("Shopkeeper with email " + command.email() + " has already hired");
+        /*if (shopkeeper.isHired() && !shopkeeper.getShopId().getValue().equals(99999L))
+            throw new IllegalArgumentException("Shopkeeper with email " + command.email() + " has already hired");*/
 
-        shopkeeper.hire();
+        if (shopkeeper.isHired()) {
+            throw new IllegalArgumentException("Shopkeeper with email " + command.email() + " is already hired");
+        }
+
+        shopkeeper.hire(shop.getId());
         shopkeeperRepository.save(shopkeeper);
         return Optional.of(shopkeeper);
     }
